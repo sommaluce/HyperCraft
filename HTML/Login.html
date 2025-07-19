@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <style>
+        legend {
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(to bottom, lightblue, white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+    </style>
+
+    <!--=== Default Tags ===-->
+    <meta charset="UTF-8">
+    <title>HyperCraft - Login</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../Images/Villager.webp" type="image/x-icon">
+
+    <!--=== Stylesheets ===-->
+    <link rel="stylesheet" href="../CSS/Base.css">
+    <link rel="stylesheet" href="../CSS/Pages/Forms.css">
+    <link rel="stylesheet" href="../CSS/Sections/Play.css">
+    <link rel="stylesheet" href="../CSS/Sections/Footer.css">
+    <link rel="stylesheet" href="../CSS/Sections/Navbar.css">
+    <link rel="stylesheet" href="../CSS/Classes/Framework.css">
+
+    <!--=== Social Profile ===-->
+    <meta property="og:title" content="HyperCraft - Login">
+    <meta property="og:description" content="Log in now to HyperCraft's official site and continue shopping.">
+    <meta property="og:thumbnail" content="https://images.alphacoders.com/783/thumbbig-783153.webp">
+
+    <!--=== SEO ===-->
+    <meta name="description" content="Log in now to HyperCraft's official site and continue shopping.">
+    <meta name="keywords" content="HyperCraft, minecraft shop, minecraft server, login HyperCraft">
+    <meta name="author" content="Abdullah"> <!--=== Github: C0gn1t1v3 ===-->
+    <meta name="robots" content="index, follow"> <!--=== Robots indexing ===-->
+    <meta name="googlebot" content="index, follow"> <!--=== Robots indexing ===-->
+    <link rel="canonical" href="https://HyperCraft.vercel.app/HTML/Login.html"> <!--=== Enter your URL here ===-->
+</head>
+
+<body>
+    <!--=== Navigation Bar ===-->
+    <nav class="nav">
+        <div class="nav-logo flex">
+            <img src="../Images/Villager.webp" alt="HyperCraft server logo" width="100px" height="100px">
+            <h1>HyperCraft</h1>
+        </div>
+
+        <div class="nav-list flex">
+            <a class="nav-item-1" href="../HTML/Index.html"><span>Home</span></a>
+            <a class="nav-item-2" href="../HTML/Shop.html"><span>Shop</span></a>
+            <a class="nav-item-3" href="../HTML/Rules.html"><span>Rules</span></a>
+            <a class="nav-item-4" href="../HTML/News.html"><span>News</span></a>
+            <a class="nav-item-5" href="../HTML/aboutus.html"><span>About Us</span></a>
+            <a class="nav-item-6" href="https://minecraftpocket-servers.com/"><span>Vote</span></a>
+            <a class="nav-item-7" href="https://Discord.com"><span>Discord</span></a>
+        </div>
+
+        <div class="flex">
+            <a href="../HTML/Login.html" class="nav-btn btn-login flex">
+                <img src="../Images/login.webp" alt="Login icon" width="20px" height="20px">
+                <span>Login</span>
+            </a>
+
+            <a href="../HTML/Cart.html" class="nav-btn btn-sucess btn-cart flex">
+                <img src="../Images/cart.webp" alt="Shopping cart icon" width="20px" height="20px">
+                <span>Cart</span>
+            </a>
+        </div>
+    </nav>
+
+    <!--=== Login Section ===-->
+    <section class="login">
+        <form id="login-form">
+            <div class="login-form-content">
+                <h2>LOGIN</h2>
+                <legend style="position: relative; top: -250px; font-size:50px;">SIGN IN</legend>
+                <div style="position: relative; top: -220px; font-size: 40px;"><label for="nick">Username: </label></div>
+                <div style="position: relative; top: -220px"><input type="text" id="nick" placeholder="Enter your minecraft username." required></div>
+
+                <div style="position: relative; top: -220px; font-size: 40px;" ><label for="confirm">Email:</label>
+                <input type="text" id="confirm" placeholder="Enter your email address." required> </div>
+
+                <div style="position: relative; top: -220px; font-size: 40px;" ><label for="confirm">Password:</label></div>
+                <div style="position: relative; top: -220px; font-size: 40px;" ><input type="text" id="confirm" placeholder="Enter your password." required></div>
+
+                <button type="submit">Login</button>
+
+                <p id="message"></p>
+                <p style="position: relative; top: -220px;">Not a member? &nbsp;<a href="Signup.html" style="color:dodgerblue">Sign Up Now</a></p>
+            </div>
+        </form>
+    </section>
+
+    <!--=== Footer Section ===-->
+    <footer class="footer">
+        <div class="footer-container flex">
+            <div class="footer-credits">
+                <div class="footer-credits-photo flex">
+                    <a class="flex" title="Abdullah" href="https://github.com/C0gn1t1v3">
+                        <img class="f-h" src="../Images/depressed.png" alt="Abdullah profile" width="50px" height="50px">
+                        <h2>Abdullah</h2>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-items">
+                <span class="sp-1">©2024 HyperCraft | All Rights Reserved.</span>
+                <span class="sp-2">Minecraft is a trademark of Mojang and HyperCraft is not affiliated with or endorsed by Mojang.</span>
+                <span class="sp-3">Made by Abdullah. Wanting. Yinkay. Henry.</span>
+            </div>
+
+            <div class="footer-socials flex">
+                <a href="https://discord.com" title="discord"><img class="discord-social" src="../Images/discord.webp" alt="discord logo" width="40px" height="40px"></a>
+                <a href="https://twitter.com" title="twitter"><img class="twitter-social" src="../Images/twitter.png" alt="twitter logo" width="40px" height="40px"></a>
+                <a href="https://youtube.com" title="youtube"><img class="yt-social" src="../Images/youtube.webp" alt="youtube logo" width="40px" height="40px"></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../JS/Login.js"></script>
+    <script src="../JS/General.js"></script>
+</body>
+</html>

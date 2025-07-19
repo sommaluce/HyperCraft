@@ -1,0 +1,102 @@
+@import url(../Components/Palette.css);
+
+.checkout {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 30px 50px;
+    margin-bottom: 250px;
+    margin-top: 250px;
+}
+
+.checkout h1 {
+    margin: 0;
+    font-family: 'Panton';
+    text-transform: uppercase;
+    font-size: 60px;
+    color: var(--primary-tc);
+}
+
+
+.checkout form {
+    background-color: var(--primary-bc);
+    opacity: 90%;
+    border-radius: 20px;
+    box-shadow: 0px 5px 0px #999;
+    padding: 300px 300px 10px 300px;
+    width: 570px;
+}
+
+.checkout input {
+    border-radius: 2px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 35px;
+    padding: 14px;
+    margin-bottom: 20px;
+    width: 100%;
+    outline: none;
+}
+
+.checkout select {
+    width: 70%;
+    padding: 10px;
+    display: flex;
+}
+
+.group label {
+    display: flex;
+}
+
+.row {
+    display: flex;
+    gap: 15px;
+    font-size: 16px;
+    margin-top: 37px;
+}
+
+.row1 {
+    display: flex;
+    gap: 15px;
+    font-size: 16px;
+    margin-top: 16px;
+}
+
+.modify {
+    font-family: 'Panton';
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 17px;
+    margin: 15px 0 25px 0;
+}
+
+.icon-container {
+    margin: 5px 0 20px 0;
+    font-size: 10px;
+    text-align: left;
+}
+
+.button {
+    display: inline-block;
+    background-color: #3b96be;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 40px;
+    padding: 40px 50px;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    margin-bottom: 10px;
+    box-shadow: 0px 5px 0px #014455;
+    text-decoration: none;
+    position: relative;
+    top: -230px;
+}
+
+.button:hover {
+    background-color: #30729e;
+}

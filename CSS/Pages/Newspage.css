@@ -1,0 +1,118 @@
+@import url(../Components/Palette.css);
+
+body {
+	background-color: #fff;
+}
+
+.news {
+	text-align: center;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	/*background-image: url(../Pages/Assets/news-background.png);*/
+	background-position: 30%;
+	background-size: 80%;
+}
+
+.news header {
+    margin: 0;
+    font-family: 'Panton';
+    text-transform: uppercase;
+    font-size: 60px;
+    color: #fff;
+}
+
+.container {
+    display: flex;
+	flex-direction: column;
+    background-image: url(/Images/heaven.png);
+    background-size: 4200px;
+}
+
+.main-row {
+	display: flex;
+	justify-content: center;
+	gap: 25px;
+    margin-top: 300px;
+    margin-bottom: 620px;
+}
+
+.container h1 {
+	margin-bottom: 0%;
+	font-family: 'Panton';
+	text-align: left;
+    margin-left: 90px;
+	font-weight: bold;
+	text-transform: uppercase;
+	font-size: 90px;
+}
+
+.main {
+	text-align: center;
+	flex: 1;
+	max-width: 700px;
+	height: 400px;
+	margin: 30px 0;
+    margin-left: 90px;
+    margin-right: 90px;
+	padding-bottom: 350px;
+    padding-left: 100px;
+    padding-right: 100px;
+    padding-top: 300px;
+	border-radius: 5px;
+	border: 1px solid #ccc;
+	box-shadow: 5px 5px 5px #999;
+	background-color: var(--primary-bc);
+    height: 500px;
+}
+
+.main h2 {
+	font-weight: bold;
+	text-transform: uppercase;
+    margin-top: px;
+    font-size: 70px;
+
+
+
+}
+
+.read-more-btn {
+    margin-top: 10px;
+    padding: 16px 30px;
+    background-color: #000000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 20px;
+    position: relative;
+    top: -250px;
+}
+
+.read-more-btn:hover {
+	background-color: var(--primary-bc);
+}
+
+.description {
+    margin-top: 10px;
+    font-size: 30px;
+    color: #333;
+    text-align: left;
+    position: relative;
+    top: -240px;
+    text-align: justify;
+
+
+}
+
+
+.image-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    position: relative;
+    top: -250px;
+  }
+.centered-image {
+    max-width: 100%;
+    height: auto;
+  }

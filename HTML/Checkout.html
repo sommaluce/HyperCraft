@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HyperCraft - CheckOut</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <!--=== Stylesheets ===-->
+        <link rel="stylesheet" href="../CSS/Base.css">
+        <link rel="stylesheet" href="../CSS/Pages/Checkout.css">
+        <link rel="stylesheet" href="../CSS/Sections/Footer.css">
+        <link rel="stylesheet" href="../CSS/Sections/Navbar.css">
+        <link rel="stylesheet" href="../CSS/Classes/Framework.css">
+
+        <!--=== Social Profile ===-->
+        <meta property="og:title" content="HyperCraft - Cart">
+        <meta property="og:description" content="View your cart products.">
+        <meta property="og:thumbnail" content="https://images.alphacoders.com/783/thumbbig-783153.webp">
+
+        <!--=== SEO ===-->
+        <meta name="description" content="View your cart products.">
+        <meta name="keywords" content="HyperCraft, minecraft shop, minecraft server, cart HyperCraft">
+        <meta name="author" content="Abdullah"> <!--=== Github: C0gn1t1v3 ===-->
+        <meta name="robots" content="index, follow"> <!--=== Robots indexing ===-->
+        <meta name="googlebot" content="index, follow"> <!--=== Robots indexing ===-->
+        <link rel="canonical" href="https://HyperCraft.vercel.app/HTML/Cart.html"> <!--=== Enter your URL here ===-->
+</head>
+
+<body style="background-image: url(/Images/store.png); background-size: 5000px;">
+     <!--=== Navigation Bar ===-->
+     <nav class="nav">
+        <div class="nav-logo flex">
+            <img src="../Images/Villager.webp" alt="HyperCraft server logo" width="100px" height="100px">
+            <h1>HyperCraft</h1>
+        </div>
+
+        <div class="nav-list flex">
+            <a class="nav-item-1" href="../HTML/Index.html"><span>Home</span></a>
+            <a class="nav-item-2" href="../HTML/Shop.html"><span>Shop</span></a>
+            <a class="nav-item-3" href="../HTML/Rules.html"><span>Rules</span></a>
+            <a class="nav-item-4" href="../HTML/News.html"><span>News</span></a>
+            <a class="nav-item-5" href="../HTML/aboutus.html"><span>About Us</span></a>
+            <a class="nav-item-6" href="https://minecraftpocket-servers.com/"><span>Vote</span></a>
+            <a class="nav-item-7" href="https://Discord.com"><span>Discord</span></a>
+        </div>
+
+        <div class="flex">
+            <a href="../HTML/Login.html" class="nav-btn btn-login flex">
+                <img src="../Images/login.webp" alt="Login icon" width="20px" height="20px">
+                <span>Login</span>
+            </a>
+
+            <a href="../HTML/Cart.html" class="nav-btn btn-sucess btn-cart flex">
+                <img src="../Images/cart.webp" alt="Shopping cart icon" width="20px" height="20px">
+                <span>Cart</span>
+            </a>
+        </div>
+    </nav>
+
+ <!--=== Checkout Section ===-->
+ <section class="checkout">
+    <form id="checkout-form">
+        <header>
+            <h1 style="position: relative; top: -230px; font-size:110px; right: 5px;">CheckOut</h1>
+        </header>
+            <div class="checkout-form">
+                <div class="group">
+                    <div class = "modify" style="position: relative; top: -230px; font-size:50px;">
+                        <label  for="name">Billing Address</label>
+                    </div>
+
+                    <label style="position: relative; top: -230px; font-size:40px;" for="name">Name:</label>
+                    <input style="position: relative; top: -230px;" type="text" id="name" placeholder="Enter your name"
+                    required>
+
+                    <label style="position: relative; top: -230px; font-size: 40px;" for="email">E-mail:</label>
+                    <input style="position: relative; top: -230px;" type="email" id="email" placeholder="ex: myname@example.com" required>
+
+                    <label style="position: relative; top: -230px; font-size: 40px;" for="address">Address:</label>
+                    <input style="position: relative; top: -230px;" type="text" id="address" required>
+
+                    <label style="position: relative; top: -230px; font-size: 40px;" for="country">Country:</label>
+                    <select style="position: relative; top: -230px; font-size: 40px;" name="country" id="country" required>
+                        <option value="" disabled selected>Select your country</option>
+                        <option value="Afghanistan">Afghanistan</option>
+                        <option value="Albania">Albania</option>
+                        <option value="Algeria">Algeria</option>
+                        <option value="Andorra">Andorra</option>
+                        <option value="Angola">Angola</option>
+                        <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Armenia">Armenia</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Austria">Austria</option>
+                        <option value="Azerbaijan">Azerbaijan</option>
+                        <option value="Bahamas">Bahamas</option>
+                        <option value="Bahrain">Bahrain</option>
+                        <option value="Bangladesh">Bangladesh</option>
+                        <option value="Barbados">Barbados</option>
+                        <option value="Belarus">Belarus</option>
+                        <option value="Belgium">Belgium</option>
+                        <option value="Belize">Belize</option>
+                        <option value="Benin">Benin</option>
+                        <option value="Bhutan">Bhutan</option>
+                        <option value="Bolivia">Bolivia</option>
+                        <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+                        <option value="Botswana">Botswana</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Brunei">Brunei</option>
+                        <option value="Bulgaria">Bulgaria</option>
+                        <option value="Burkina Faso">Burkina Faso</option>
+                        <option value="Burundi">Burundi</option>
+                        <option value="Cabo Verde">Cabo Verde</option>
+                        <option value="Cambodia">Cambodia</option>
+                        <option value="Cameroon">Cameroon</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Central African Republic">Central African Republic</option>
+                        <option value="Chad">Chad</option>
+                        <option value="Chile">Chile</option>
+                        <option value="China">China</option>
+                        <option value="Colombia">Colombia</option>
+                        <option value="Comoros">Comoros</option>
+                        <option value="Congo (Congo-Brazzaville)">Congo (Congo-Brazzaville)</option>
+                        <option value="Costa Rica">Costa Rica</option>
+                        <option value="Croatia">Croatia</option>
+                        <option value="Cuba">Cuba</option>
+                        <option value="Cyprus">Cyprus</option>
+                        <option value="Czechia (Czech Republic)">Czechia (Czech Republic)</option>
+                        <option value="Denmark">Denmark</option>
+                        <option value="Djibouti">Djibouti</option>
+                        <option value="Dominica">Dominica</option>
+                        <option value="Dominican Republic">Dominican Republic</option>
+                        <option value="Ecuador">Ecuador</option>
+                        <option value="Egypt">Egypt</option>
+                        <option value="El Salvador">El Salvador</option>
+                        <option value="Equatorial Guinea">Equatorial Guinea</option>
+                        <option value="Eritrea">Eritrea</option>
+                        <option value="Estonia">Estonia</option>
+                        <option value="Eswatini">Eswatini</option>
+                        <option value="Ethiopia">Ethiopia</option>
+                        <option value="Fiji">Fiji</option>
+                        <option value="Finland">Finland</option>
+                        <option value="France">France</option>
+                        <option value="Gabon">Gabon</option>
+                        <option value="Gambia">Gambia</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Germany">Germany</option>
+                        <option value="Ghana">Ghana</option>
+                        <option value="Greece">Greece</option>
+                        <option value="Grenada">Grenada</option>
+                        <option value="Guatemala">Guatemala</option>
+                        <option value="Guinea">Guinea</option>
+                        <option value="Guinea-Bissau">Guinea-Bissau</option>
+                        <option value="Guyana">Guyana</option>
+                        <option value="Haiti">Haiti</option>
+                        <option value="Honduras">Honduras</option>
+                        <option value="Hungary">Hungary</option>
+                        <option value="Iceland">Iceland</option>
+                        <option value="India">India</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Iran">Iran</option>
+                        <option value="Iraq">Iraq</option>
+                        <option value="Ireland">Ireland</option>
+                        <option value="Israel">Israel</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Jamaica">Jamaica</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Jordan">Jordan</option>
+                        <option value="Kazakhstan">Kazakhstan</option>
+                        <option value="Kenya">Kenya</option>
+                        <option value="Kiribati">Kiribati</option>
+                        <option value="Korea (North)">Korea (North)</option>
+                        <option value="Korea (South)">Korea (South)</option>
+                        <option value="Kosovo">Kosovo</option>
+                        <option value="Kuwait">Kuwait</option>
+                        <option value="Kyrgyzstan">Kyrgyzstan</option>
+                        <option value="Laos">Laos</option>
+                        <option value="Latvia">Latvia</option>
+                        <option value="Lebanon">Lebanon</option>
+                        <option value="Lesotho">Lesotho</option>
+                        <option value="Liberia">Liberia</option>
+                        <option value="Libya">Libya</option>
+                        <option value="Liechtenstein">Liechtenstein</option>
+                        <option value="Lithuania">Lithuania</option>
+                        <option value="Luxembourg">Luxembourg</option>
+                        <option value="Madagascar">Madagascar</option>
+                        <option value="Malawi">Malawi</option>
+                        <option value="Malaysia">Malaysia</option>
+                        <option value="Maldives">Maldives</option>
+                        <option value="Mali">Mali</option>
+                        <option value="Malta">Malta</option>
+                        <option value="Marshall Islands">Marshall Islands</option>
+                        <option value="Mauritania">Mauritania</option>
+                        <option value="Mauritius">Mauritius</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Micronesia">Micronesia</option>
+                        <option value="Moldova">Moldova</option>
+                        <option value="Monaco">Monaco</option>
+                        <option value="Mongolia">Mongolia</option>
+                        <option value="Montenegro">Montenegro</option>
+                        <option value="Morocco">Morocco</option>
+                        <option value="Mozambique">Mozambique</option>
+                        <option value="Myanmar">Myanmar</option>
+                        <option value="Namibia">Namibia</option>
+                        <option value="Nauru">Nauru</option>
+                        <option value="Nepal">Nepal</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="New Zealand">New Zealand</option>
+                        <option value="Nicaragua">Nicaragua</option>
+                        <option value="Niger">Niger</option>
+                        <option value="Nigeria">Nigeria</option>
+                        <option value="North Macedonia">North Macedonia</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Oman">Oman</option>
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="Palau">Palau</option>
+                        <option value="Palestine State">Palestine State</option>
+                        <option value="Panama">Panama</option>
+                        <option value="Papua New Guinea">Papua New Guinea</option>
+                        <option value="Paraguay">Paraguay</option>
+                        <option value="Peru">Peru</option>
+                        <option value="Philippines">Philippines</option>
+                        <option value="Poland">Poland</option>
+                        <option value="Portugal">Portugal</option>
+                        <option value="Qatar">Qatar</option>
+                        <option value="Romania">Romania</option>
+                        <option value="Russia">Russia</option>
+                        <option value="Rwanda">Rwanda</option>
+                        <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
+                        <option value="Saint Lucia">Saint Lucia</option>
+                        <option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option>
+                        <option value="Samoa">Samoa</option>
+                        <option value="San Marino">San Marino</option>
+                        <option value="Sao Tome and Principe">Sao Tome and Principe</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="Senegal">Senegal</option>
+                        <option value="Serbia">Serbia</option>
+                        <option value="Seychelles">Seychelles</option>
+                        <option value="Sierra Leone">Sierra Leone</option>
+                        <option value="Singapore">Singapore</option>
+                        <option value="Slovakia">Slovakia</option>
+                        <option value="Slovenia">Slovenia</option>
+                        <option value="Solomon Islands">Solomon Islands</option>
+                        <option value="Somalia">Somalia</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="South Sudan">South Sudan</option>
+                        <option value="Spain">Spain</option>
+                        <option value="Sri Lanka">Sri Lanka</option>
+                        <option value="Sudan">Sudan</option>
+                        <option value="Suriname">Suriname</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Switzerland">Switzerland</option>
+                        <option value="Syria">Syria</option>
+                        <option value="Tajikistan">Tajikistan</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="Timor-Leste">Timor-Leste</option>
+                        <option value="Togo">Togo</option>
+                        <option value="Tonga">Tonga</option>
+                        <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+                        <option value="Tunisia">Tunisia</option>
+                        <option value="Turkey">Turkey</option>
+                        <option value="Turkmenistan">Turkmenistan</option>
+                        <option value="Tuvalu">Tuvalu</option>
+                        <option value="Uganda">Uganda</option>
+                        <option value="Ukraine">Ukraine</option>
+                        <option value="United Arab Emirates">United Arab Emirates</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="United States of America">United States of America</option>
+                        <option value="Uruguay">Uruguay</option>
+                        <option value="Uzbekistan">Uzbekistan</option>
+                        <option value="Vanuatu">Vanuatu</option>
+                        <option value="Venezuela">Venezuela</option>
+                        <option value="Vietnam">Vietnam</option>
+                        <option value="Yemen">Yemen</option>
+                        <option value="Zambia">Zambia</option>
+                        <option value="Zimbabwe">Zimbabwe</option>
+                    </select>
+
+                    <div style="position: relative; top: -230px; font-size: 40px; width: 150%; right:150px;" class="row">
+                        <label for="state">State:</label>
+                        <input type="text" id="state" required>
+
+                        <label for="city">City:</label>
+                        <input type="text" id="city" required>
+
+                        <label for="zipcode">Zip:</label>
+                        <input type="text" id="zipcode" required>
+                    </div>
+
+                    <div class = "modify">
+                        <label style="position: relative; top: -230px; font-size: 50px; font-weight: normal;" for="name">Payment</label>
+                    </div>
+
+                    <label style="position:relative ; top: -230px; font-size: 40px;" for="cname">Cardholder's Name:</label>
+                    <input style="position: relative; top: -230px;" type="text" id="cname" placeholder="Enter your name" required>
+
+                    <label style="position: relative; top: -230px; font-size: 40px;" for="cnumber">Card Number:</label>
+                    <input style="position: relative; top: -230px; " type="text" id="cnumber" placeholder="Enter a valid 16-digit card number" pattern="\d{4}\s?\d{4}\s?\d{4}\s?\d{4}" required>
+
+                    <div style="position: relative; top: -230px; font-size: 40px; width: 150%; right: 150px;" class="row1">
+                        <label for="date">Valid:</label>
+                        <input type="text" id="date" placeholder="MM / YY" pattern="\d{2}\s?/\s?\d{2}" required>
+
+                        <label for="verification">CVV:</label>
+                        <input type="password" id="verification" placeholder="Enter a valid 3-digit CVV" pattern="\d{3}" required>
+                    </div>
+
+                    <div style="position: relative; top: -230px; width: 150%; right: 40px ; " class="icon-container">
+                        <img src="../Images/visa.png" alt="Visa" width="80" style= "background-color: navy; padding-left: 40px; padding-right: 40px; ">
+                        <img src="../Images/mastercard.png" alt="MasterCard" width="80" style= "background-color: black; padding-left: 40px; padding-right: 40px; ">
+                        <img src="../Images/paypal.png" alt="Paypal" width="80" style= "background-color: white; padding-left: 40px; padding-right: 40px; ">
+                        <img src="../Images/applepay.png" alt="Applepay" width="80" style= "background-color: white; padding-left: 40px; padding-right: 40px; ">
+                    </div>
+
+                    <button class="button" type="submit">Proceed To Checkout</button>
+
+                    <!-- <a href="Summary.html">Proceed to Checkout</a> -->
+
+                    <!-- <a href="../HTML/Summary.html" class="button">Proceed To Checkout</a>  -->
+
+                </div>
+            </div>
+    </form>
+ </section>
+
+<!--=== Footer Section ===-->
+<footer class="footer">
+    <div class="footer-container flex">
+        <div class="footer-credits">
+            <div class="footer-credits-photo flex">
+                <a class="flex" title="Abdullah" href="https://github.com/C0gn1t1v3">
+                    <img class="f-h" src="../Images/depressed.png" alt="Abdullah profile" width="50px" height="50px">
+                    <h2>Abdullah</h2>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-items">
+            <span class="sp-1">©2024 HyperCraft | All Rights Reserved.</span>
+            <span class="sp-2">Minecraft is a trademark of Mojang and HyperCraft is not affiliated with or endorsed by Mojang.</span>
+            <span class="sp-3">Made by Abdullah. Wanting. Yinkay. Henry.</span>
+        </div>
+
+        <div class="footer-socials flex">
+            <a href="https://discord.com" title="discord"><img class="discord-social" src="../Images/discord.webp" alt="discord logo" width="40px" height="40px"></a>
+            <a href="https://mobile.twitter.com/ItsOnlyDawah" title="twitter"><img class="twitter-social" src="../Images/twitter.png" alt="twitter logo" width="40px" height="40px"></a>
+            <a href="https://youtube.com" title="youtube"><img class="yt-social" src="../Images/youtube.webp" alt="youtube logo" width="40px" height="40px"></a>
+        </div>
+    </div>
+</footer>
+    <script src="../JS/Checkout.js"></script>
+</body>
+</html>

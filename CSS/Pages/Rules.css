@@ -1,0 +1,85 @@
+@import url(../Components/Palette.css);
+
+.main {
+    padding: 2em 10em;
+    background-color: var(--primary-bc);
+    background-image: url('/Images/guard.jpeg');
+    background-size: 3500px;
+    background-position:  top;
+}
+
+.main h1 {
+    margin: 0;
+    font-family: 'Panton';
+    text-transform: uppercase;
+    font-size: 70px;
+    color:#5b8b32;
+}
+
+.main li {
+    margin: 10px;
+}
+
+.rules-title {
+    text-align: center;
+    color: white;
+    font-size: 30px;
+    text-shadow: 0px 9px 0px #000000a2;
+}
+
+.rules-title p {
+    margin: 30px;
+}
+
+.rules-content {
+    margin: 60px;
+    color: white;
+    font-size: 30px;
+    text-shadow: 0px 9px 0px #000000a2;
+}
+
+.rules-content h2 {
+    margin: 0;
+    font-size: calc(100% * 2);
+    color:#5b8b32;
+}
+
+.rules-end {
+    text-align: center;
+    color: white;
+    font-size: 30px;
+    text-shadow: 0px 9px 0px #000000a2;
+}
+
+@media screen and (min-width: 320px) and (max-width: 1000px) {
+    .main {
+        padding: 30px 15px;
+    }
+
+    .rules-content {
+        margin: 10px;
+    }
+
+    .main h1 {
+        font-size: 60px;
+    }
+
+    .rules-end {
+        margin: 30px 0px;
+        padding: 20px;
+    }
+
+    @media screen and (min-width: 767px) {
+        .main {
+            padding: 30px 50px;
+        }
+
+        .main h1 {
+            font-size: 80px;
+        }
+
+        .rules-end {
+            padding: 0;
+        }
+    }
+}
