@@ -1,30 +1,42 @@
 # HyperCraft Atlas
 
-Run Start-HyperCraft.command on macOS with Python 3, or serve this folder with the command below. Open http://127.0.0.1:8347/ in a browser. The standalone HTML is a separate offline build. Use one browser and origin for consistent progress.
+[![Atlas checks](https://github.com/sommaluce/HyperCraft/actions/workflows/cart.yml/badge.svg?branch=main)](https://github.com/sommaluce/HyperCraft/actions/workflows/cart.yml)
 
-    python3 -m http.server 8347 --bind 127.0.0.1
+Explore six floating islands and browse a game server storefront built with vanilla JavaScript and Canvas. The 3D viewer projects voxel models directly in the browser.
 
-## Tour
+![Sunfall Keep at sunset, one of three selectable landscapes](art/0.webp)
 
-1. Home switches between three landscapes. Try rain, snow, ambient sound, local time and the reduced effects option. Local time tints the sky from 7 PM until 7 AM. Sound begins only after a click.
-2. Open World map. Select an island and drag its model or press the left and right arrow keys. Each new discovery earns 50 local XP. Visit all six for the Cartographer badge.
-3. Open Store. Compare ranks, rotate a sample model, save an item and add it to the cart. Cart opens a side panel in the store.
-4. Use the sample details button at demo checkout. Never enter real payment data or a reused password. The receipt and Player page reflect the order.
-5. Press Command or Control + K for page search, or use the toolbar shortcut.
+## Run locally
 
-## Scope
+From the repository root, start a static server with Python 3.
 
-A browser-only prototype. Game modes are previews. The address is illustrative. There is no active multiplayer service, payment processor, server account or real redemption. Progress, wishlist and the last 20 order lists are shared by demo profiles in this browser. Local storage may be temporary when opening a file directly. Account features need Web Crypto. Clearing site data resets the demo.
+~~~sh
+python3 -m http.server 8347 --bind 127.0.0.1
+~~~
 
-The three generated landscape illustrations are stored as WebP. JS/Voxel.js builds and projects original meshes onto Canvas. The store uses stylised sample models. No external rendering dependencies are required.
+Open [Home](http://127.0.0.1:8347/), [World map](http://127.0.0.1:8347/HTML/Map.html) or [Store](http://127.0.0.1:8347/HTML/Shop.html). On macOS you can also run `./Start-HyperCraft.command`. Keep the same browser and address to retain local progress.
 
-## Checks
+## Explore the demo
 
-Run with Node.js from the project folder.
+| Page | Try it | Source |
+| --- | --- | --- |
+| Home | Switch landscapes, turn on rain and listen to the ambient soundtrack. | [Worlds](JS/Worlds.js) · [Weather and audio](JS/Sky.js) |
+| World map | Select an island, then drag or use the arrow keys to rotate it. Discover all six to earn the Cartographer badge. | [Atlas](JS/Atlas.js) · [Voxel renderer](JS/Voxel.js) |
+| Store | Compare ranks, rotate digital rewards, enlarge merchandise images and save favourites. | [Catalog](JS/Catalog.js) · [Store interactions](JS/Studio.js) |
+| Cart and checkout | Add two products, refresh, remove one and use the sample details to complete a simulated order. | [Cart](JS/Cart.js) · [Checkout](JS/Checkout.js) |
+| Player | Review exploration XP, badges, the wishlist and sample orders. | [Profile](HTML/Profile.html) |
 
-    node --test tests/*.cjs
+This is a browser-only demo. Use fictional details and a unique test password. No payments are processed and no multiplayer server is connected. Demo profiles on the same browser origin share progress, wishlist and order history.
 
-The tests cover cart recovery and totals, a simulated checkout and projection bounds at 24 angles. They do not cover browser layout.
+## Edit and test
 
-## Merchandise edition
-The four PNGs in art come from the earlier HyperCraft Demo Images folder. The boxed figure and hoodie are provisional catalog images that may be renders. Confirm photography and permissions before public use. Store → Merchandise → Enlarge allows a local replacement. Custom photos stay in browser storage. To change a shipped default, replace the corresponding PNG in art and rerun python3 bundle.py.
+Edit [pages](HTML/), [styles](CSS/base.css), [scripts](JS/) and [artwork](art/) directly. The root entry point opens [the homepage](HTML/Index.html). No build step is required to run the site.
+
+~~~sh
+node --test tests/*.cjs
+python3 bundle.py
+~~~
+
+[GitHub Actions](.github/workflows/cart.yml) checks JavaScript syntax, runs the [test suite](tests/) and builds the optional standalone HTML file. Tests cover cart recovery, totals, simulated checkout, product images and model bounds across 24 rotation angles. Check layout and touch interactions in a browser separately.
+
+The three landscape illustrations were generated for this project. Merchandise images come from the original HyperCraft demo. The hoodie and boxed figure may be mockups. A replacement selected in the store stays in that browser. Change the corresponding PNG in the art folder to update the default for everyone.
