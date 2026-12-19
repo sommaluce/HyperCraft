@@ -38,7 +38,7 @@ jobs:
           function loadPage(name) {
             const html = readFileSync('HTML/' + name + '.html', 'utf8');
             const nodes = new Map();
-            for (const [, id] of html.matchAll(/id=["']([^"']+)["']/g)) {
+            for (const [, id] of html.matchAll(/\bid=["']([^"']+)["']/g)) {
               const classes = new Set();
               nodes.set(id, {
                 style: {}, classes,
