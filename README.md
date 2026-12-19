@@ -1,5 +1,7 @@
 # HyperCraft
 
+[![Cart regression tests](https://github.com/sommaluce/HyperCraft/actions/workflows/cart.yml/badge.svg?branch=main)](https://github.com/sommaluce/HyperCraft/actions/workflows/cart.yml)
+
 A browser-based game server storefront built with HTML, CSS and JavaScript. Browse the shop, review product benefits and carry a basket between pages using local storage.
 
 ## Run locally
@@ -13,6 +15,12 @@ python3 -m http.server 8765 --bind 127.0.0.1
 Open [the home page](http://127.0.0.1:8765/HTML/Index.html) or [jump to the shop](http://127.0.0.1:8765/HTML/Shop.html). Stop the server with Ctrl+C. There is no package installation or build step.
 
 This is a front-end demonstration. Use fictitious details when exploring the account and checkout screens.
+
+## What the cart tests cover
+
+The [automated check](.github/workflows/cart.yml) reads the shop and cart HTML to find the controls, then runs the JavaScript handlers in Node.js. It clicks each of the eight products twice, reloads the cart logic after each removal and verifies that the last removal reveals the empty state.
+
+The check uses an in-memory substitute for browser storage. To test real persistence, add a product, close the tab and reopen the cart in the same browser profile at the same address. Check the browser flow below for layout and interaction issues too.
 
 ## Check the shopping flow
 
