@@ -1,80 +1,33 @@
-name: Cart regression tests
+name: Import approved Atlas source
 on:
   push:
     branches: [main]
-    paths: ['JS/**', 'HTML/**', '.github/workflows/cart.yml']
-  pull_request:
-    paths: ['JS/**', 'HTML/**', '.github/workflows/cart.yml']
-  workflow_dispatch:
-
+    paths: ['.github/workflows/cart.yml']
 permissions:
-  contents: read
-
+  contents: write
 jobs:
-  cart:
+  import-atlas:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-      - name: Exercise the shop and cart handlers with a minimal DOM
+          fetch-depth: 2
+      - name: Replace legacy storefront with the verified merchandise build
         run: |
-          node --input-type=commonjs <<'NODE'
-          const assert = require('node:assert/strict');
-          const { readFileSync } = require('node:fs');
-          const storage = new Map();
-          global.localStorage = {
-            getItem: key => storage.get(key) ?? null,
-            setItem: (key, value) => storage.set(key, String(value))
-          };
-          global.location = { reload() {} };
-          global.setTimeout = callback => callback();
-          const items = () => JSON.parse(storage.get('cart') ?? '[]');
-
-          function loadPage(name) {
-            const html = readFileSync('HTML/' + name + '.html', 'utf8');
-            const nodes = new Map();
-            for (const [, id] of html.matchAll(/\bid=["']([^"']+)["']/g)) {
-              const classes = new Set();
-              nodes.set(id, {
-                style: {}, classes,
-                classList: { add: c => classes.add(c), remove: c => classes.delete(c) },
-                addEventListener(type, fn) { this[type] = fn; }
-              });
-            }
-            global.document = {
-              getElementById: id => nodes.get(id),
-              querySelector: selector => nodes.get(selector.slice(1))
-            };
-            const script = require.resolve('./JS/' + name + '.js');
-            delete require.cache[script];
-            require(script);
-            return nodes;
-          }
-
-          const click = (page, id) => page.get(id).click({ preventDefault() {} });
-          const shop = loadPage('Shop');
-          const expected = [];
-          for (let i = 1; i <= 8; i++) {
-            click(shop, 'buy-item-' + i);
-            click(shop, 'buy-item-' + i);
-            expected.push('cart-item-' + i);
-            assert.deepEqual(items(), expected);
-          }
-          for (let i = 1; i <= 8; i++) {
-            const cart = loadPage('Cart');
-            assert.equal(cart.get('cart-none').style.display, 'none');
-            for (let j = 1; j <= 8; j++) {
-              assert.equal(cart.get('cart-item-' + j).classes.has('active'), j >= i);
-            }
-            click(cart, 'remove-item-' + i);
-            expected.shift();
-            assert.deepEqual(items(), expected);
-          }
-          assert.notEqual(loadPage('Cart').get('cart-none').style.display, 'none');
-          console.log('All eight products passed duplicate, reload, removal and empty-cart checks.');
-          NODE
+          set -eu
+          test "$(git rev-parse HEAD^)" = e40fc44973aa1473e5d785d0b87f3cbe30e890a3
+          echo '1ce7c699707261260527f74e643791baff7982da83e73a7d273929a940c26270  HyperCraft-Merch.zip' | sha256sum -c -
+          unzip -q HyperCraft-Merch.zip -d "$RUNNER_TEMP/import"
+          src="$RUNNER_TEMP/import/HyperCraft-Merch"
+          test -f "$src/HTML/Shop.html"
+          test -f "$src/JS/Studio.js"
+          git rm -r -- CSS Errors Fonts HTML Images JS .DS_Store HyperCraft-Merch.zip
+          cp -R "$src"/. .
+          chmod +x Start-HyperCraft.command
+          printf '%s\n' '.DS_Store' '__pycache__/' '/HyperCraft-Merch.html' > .gitignore
+          git add -- CSS Errors HTML JS art tests index.html README.md bundle.py Start-HyperCraft.command .gitignore
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Replace legacy HyperCraft storefront with editable Atlas pages, assets and tests'
+          git push origin HEAD:main
