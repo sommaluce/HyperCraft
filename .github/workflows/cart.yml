@@ -1,33 +1,28 @@
-name: Import approved Atlas source
+name: HyperCraft Atlas checks
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/cart.yml']
+  pull_request:
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
-  import-atlas:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 2
-      - name: Replace legacy storefront with the verified merchandise build
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
         run: |
-          set -eu
-          test "$(git rev-parse HEAD^)" = e40fc44973aa1473e5d785d0b87f3cbe30e890a3
-          echo '1ce7c699707261260527f74e643791baff7982da83e73a7d273929a940c26270  HyperCraft-Merch.zip' | sha256sum -c -
-          unzip -q HyperCraft-Merch.zip -d "$RUNNER_TEMP/import"
-          src="$RUNNER_TEMP/import/HyperCraft-Merch"
-          test -f "$src/HTML/Shop.html"
-          test -f "$src/JS/Studio.js"
-          git rm -r -- CSS Errors Fonts HTML Images JS .DS_Store HyperCraft-Merch.zip
-          cp -R "$src"/. .
-          chmod +x Start-HyperCraft.command
-          printf '%s\n' '.DS_Store' '__pycache__/' '/HyperCraft-Merch.html' > .gitignore
-          git add -- CSS Errors HTML JS art tests index.html README.md bundle.py Start-HyperCraft.command .gitignore
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Replace legacy HyperCraft storefront with editable Atlas pages, assets and tests'
-          git push origin HEAD:main
+          for script in JS/*.js; do node --check "$script"; done
+      - name: Test cart, checkout, merchandise and 3D projection
+        run: node --test tests/*.cjs
+      - name: Validate page links and build the standalone preview
+        run: |
+          python3 bundle.py
+          test -s HyperCraft-Merch.html
