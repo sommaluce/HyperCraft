@@ -1,81 +1,44 @@
-// ========================
-//        EMPTY CART
-// ========================
+const cartList = document.querySelector('.carts');
+const orderTotals = document.getElementById('order-totals');
 
-const cart = JSON.parse(localStorage.getItem('cart'));
-if (cart) {
-  for (const item of cart) {
-    const itemId = `#cart-item-${item.split('-')[2]}`;
-    const itemElement = document.querySelector(itemId);
-    if (itemElement) {
-      itemElement.classList.add('active');
+function renderCart() {
+    const cart = readCart();
+    cartList.replaceChildren();
+    for (const id of cart) {
+        const product = catalog.get(id);
+        const row = document.createElement('article');
+        row.id = id;
+        row.className = 'cart-item flex active';
+        row.innerHTML = `
+            <div class="cart-item-content">
+                <h2>${productThumb(product)}${product.name}</h2>
+                <p>USD ${dollars(product.cents)}</p>
+                <button class="btn btn-alert" type="button" data-remove="${id}" id="${id.replace('cart-', 'remove-')}" aria-label="Remove ${product.name}">Remove</button>
+            </div>`;
+        cartList.append(row);
     }
-  }
-
-  const cartEmpt = cart.length === 0;
-  const cartNoneElement = document.querySelector('#cart-none');
-  if(cartNoneElement && !cartEmpt) {
-    cartNoneElement.style.display = 'none';
-  }
+    const totals = cartTotals(cart);
+    orderTotals.innerHTML = `<dl><dt>Subtotal</dt><dd>${dollars(totals.subtotal)}</dd>
+        <dt>Transaction fee</dt><dd>${dollars(totals.fee)}</dd>
+        <dt>Total (USD)</dt><dd>${dollars(totals.total)}</dd></dl>`;
+    orderTotals.hidden = !cart.length;
+    document.getElementById('cart-none').style.display = cart.length ? 'none' : '';
+    document.getElementById('checkout-link').style.display = cart.length ? '' : 'none';
 }
 
-// ========================
-// REMOVE ITEM FROM CART
-// ========================
-
-function removeFromCart(type) {
-   const cart = localStorage.getItem('cart');
-   if(cart) {
-      const cartObj = JSON.parse(cart);
-      const newCart = cartObj.filter(item => item !== type);
-      localStorage.setItem('cart', JSON.stringify(newCart));
-   }
-}
-
-document.getElementById("remove-item-1").addEventListener("click", function (event) {
-   event.preventDefault();
-   removeFromCart('cart-item-1');
-   location.reload();
+cartList.addEventListener('click', event => {
+    const button = event.target.closest('[data-remove]');
+    if (!button) return;
+    const cart = readCart();
+    const index = cart.indexOf(button.dataset.remove);
+    localStorage.setItem('cart', JSON.stringify(cart.filter(id => id !== button.dataset.remove)));
+    renderCart();
+    const remaining = cartList.querySelectorAll('button');
+    const next = remaining[Math.min(index, remaining.length - 1)] || document.querySelector('#cart-none a');
+    next.focus();
 });
-
-document.getElementById("remove-item-2").addEventListener("click", function (event) {
-   event.preventDefault();
-   removeFromCart('cart-item-2');
-   location.reload();
+renderCart();
+window.addEventListener('pageshow', renderCart);
+window.addEventListener('storage', event => {
+    if (event.key === 'cart' || event.key === null) renderCart();
 });
-
-document.getElementById("remove-item-3").addEventListener("click", function (event) {
-   event.preventDefault();
-   removeFromCart('cart-item-3');
-   location.reload();
-});
-
-document.getElementById("remove-item-4").addEventListener("click", function (event) {
-   event.preventDefault();
-   removeFromCart('cart-item-4');
-   location.reload();
-});
-
-document.getElementById("remove-item-5").addEventListener("click", function (event) {
-    event.preventDefault();
-    removeFromCart('cart-item-5');
-    location.reload();
- });
-
- document.getElementById("remove-item-6").addEventListener("click", function (event) {
-    event.preventDefault();
-    removeFromCart('cart-item-6');
-    location.reload();
- });
-
- document.getElementById("remove-item-7").addEventListener("click", function (event) {
-    event.preventDefault();
-    removeFromCart('cart-item-7');
-    location.reload();
- });
-
- document.getElementById("remove-item-8").addEventListener("click", function (event) {
-    event.preventDefault();
-    removeFromCart('cart-item-8');
-    location.reload();
- });

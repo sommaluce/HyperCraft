@@ -1,38 +1,30 @@
 # HyperCraft Atlas
 
-A browser-based storefront and interactive map built with vanilla JavaScript and Canvas. Explore six voxel islands, rotate digital rewards, inspect merchandise images and try a simulated checkout.
+Run Start-HyperCraft.command on macOS with Python 3, or serve this folder with the command below. Open http://127.0.0.1:8347/ in a browser. The standalone HTML is a separate offline build. Use one browser and origin for consistent progress.
 
-## Run the current build
+    python3 -m http.server 8347 --bind 127.0.0.1
 
-Open the root [index.html](index.html) in a browser after downloading the repository. The standalone build includes its artwork and scripts. For consistent browser storage and local account testing, start a server from the repository root.
+## Tour
 
-```sh
-python3 -m http.server 8347 --bind 127.0.0.1
-```
+1. Home switches between three landscapes. Try rain, snow, ambient sound, local time and the reduced effects option. Local time tints the sky from 7 PM until 7 AM. Sound begins only after a click.
+2. Open World map. Select an island and drag its model or press the left and right arrow keys. Each new discovery earns 50 local XP. Visit all six for the Cartographer badge.
+3. Open Store. Compare ranks, rotate a sample model, save an item and add it to the cart. Cart opens a side panel in the store.
+4. Use the sample details button at demo checkout. Never enter real payment data or a reused password. The receipt and Player page reflect the order.
+5. Press Command or Control + K for page search, or use the toolbar shortcut.
 
-Visit [the homepage](http://127.0.0.1:8347/index.html). Use the same address throughout a session.
+## Scope
 
-## Try it
+A browser-only prototype. Game modes are previews. The address is illustrative. There is no active multiplayer service, payment processor, server account or real redemption. Progress, wishlist and the last 20 order lists are shared by demo profiles in this browser. Local storage may be temporary when opening a file directly. Account features need Web Crypto. Clearing site data resets the demo.
 
-- **Home** — Switch between three landscapes and experiment with weather, lighting and sound.
-- **World map** — Choose an island and drag or press the arrow keys to rotate it. Discover all six for the Cartographer badge.
-- **Store** — Compare VIP benefits, rotate digital items and enlarge merchandise images. Save a favourite or add an item to the cart.
-- **Checkout** — Use the sample details button. Check the receipt and open Player to view the demo inventory.
+The three generated landscape illustrations are stored as WebP. JS/Voxel.js builds and projects original meshes onto Canvas. The store uses stylised sample models. No external rendering dependencies are required.
 
-No money changes hands. Use fictional data only. Progress, wishlist and order history are local to the browser and shared by demo profiles. There is no live multiplayer service.
+## Checks
 
-## Edit and test
+Run with Node.js from the project folder.
 
-[HyperCraft-Merch.zip](HyperCraft-Merch.zip) contains the current modular source, artwork, build script and tests. The existing top-level HTML, JS, CSS and Images folders and cart workflow belong to the earlier storefront.
+    node --test tests/*.cjs
 
-From the repository root, extract the source into a fresh folder. Node.js runs the tests and Python 3 produces the standalone build.
+The tests cover cart recovery and totals, a simulated checkout and projection bounds at 24 angles. They do not cover browser layout.
 
-```sh
-unzip HyperCraft-Merch.zip
-cd HyperCraft-Merch
-node --test tests/*.cjs
-python3 bundle.py
-cp HyperCraft-Merch.html ../index.html
-```
-
-The seven checks cover cart recovery, pricing, simulated checkout, merchandise image selection and 3D projection bounds. Browser layout requires separate verification. The merchandise images come from the original project. The hoodie and boxed figure may be product mockups.
+## Merchandise edition
+The four PNGs in art come from the earlier HyperCraft Demo Images folder. The boxed figure and hoodie are provisional catalog images that may be renders. Confirm photography and permissions before public use. Store → Merchandise → Enlarge allows a local replacement. Custom photos stay in browser storage. To change a shipped default, replace the corresponding PNG in art and rerun python3 bundle.py.

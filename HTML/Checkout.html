@@ -1,87 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>HyperCraft - CheckOut</title>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-        <!--=== Stylesheets ===-->
-        <link rel="stylesheet" href="../CSS/Base.css">
-        <link rel="stylesheet" href="../CSS/Pages/Checkout.css">
-        <link rel="stylesheet" href="../CSS/Sections/Footer.css">
-        <link rel="stylesheet" href="../CSS/Sections/Navbar.css">
-        <link rel="stylesheet" href="../CSS/Classes/Framework.css">
-
-        <!--=== Social Profile ===-->
-        <meta property="og:title" content="HyperCraft - Cart">
-        <meta property="og:description" content="View your cart products.">
-        <meta property="og:thumbnail" content="https://images.alphacoders.com/783/thumbbig-783153.webp">
-
-        <!--=== SEO ===-->
-        <meta name="description" content="View your cart products.">
-        <meta name="keywords" content="HyperCraft, minecraft shop, minecraft server, cart HyperCraft">
-        <meta name="author" content="Abdullah"> <!--=== Github: C0gn1t1v3 ===-->
-        <meta name="robots" content="index, follow"> <!--=== Robots indexing ===-->
-        <meta name="googlebot" content="index, follow"> <!--=== Robots indexing ===-->
-        <link rel="canonical" href="https://HyperCraft.vercel.app/HTML/Cart.html"> <!--=== Enter your URL here ===-->
-</head>
-
-<body style="background-image: url(/Images/store.png); background-size: 5000px;">
-     <!--=== Navigation Bar ===-->
-     <nav class="nav">
-        <div class="nav-logo flex">
-            <img src="../Images/Villager.webp" alt="HyperCraft server logo" width="100px" height="100px">
-            <h1>HyperCraft</h1>
-        </div>
-
-        <div class="nav-list flex">
-            <a class="nav-item-1" href="../HTML/Index.html"><span>Home</span></a>
-            <a class="nav-item-2" href="../HTML/Shop.html"><span>Shop</span></a>
-            <a class="nav-item-3" href="../HTML/Rules.html"><span>Rules</span></a>
-            <a class="nav-item-4" href="../HTML/News.html"><span>News</span></a>
-            <a class="nav-item-5" href="../HTML/aboutus.html"><span>About Us</span></a>
-            <a class="nav-item-6" href="https://minecraftpocket-servers.com/"><span>Vote</span></a>
-            <a class="nav-item-7" href="https://Discord.com"><span>Discord</span></a>
-        </div>
-
-        <div class="flex">
-            <a href="../HTML/Login.html" class="nav-btn btn-login flex">
-                <img src="../Images/login.webp" alt="Login icon" width="20px" height="20px">
-                <span>Login</span>
-            </a>
-
-            <a href="../HTML/Cart.html" class="nav-btn btn-sucess btn-cart flex">
-                <img src="../Images/cart.webp" alt="Shopping cart icon" width="20px" height="20px">
-                <span>Cart</span>
-            </a>
-        </div>
-    </nav>
-
- <!--=== Checkout Section ===-->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperCraft | Checkout</title><link rel="stylesheet" href="../CSS/base.css"><link rel="icon" href="../art/mark.svg"><script>try{document.documentElement.dataset.world=localStorage.getItem("hc.world")||"0"}catch{}</script></head>
+<body>
+     <nav><a class="brand" href="Index.html"><img src="../art/mark.svg" alt="">HyperCraft</a>
+ <div class="links"><a href="Index.html">Home</a><a href="Shop.html">Store</a><a href="Map.html">World map</a><a href="News.html">News</a><a href="Rules.html">Rules</a><a href="aboutus.html">About</a></div><div class="account"><a href="Profile.html">Player</a>
+ <a class="btn-cart ghost" href="Cart.html"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 14H3zM8 9V6a4 4 0 018 0v3"/></svg><span>Cart</span></a></div></nav>
  <section class="checkout">
     <form id="checkout-form">
         <header>
-            <h1 style="position: relative; top: -230px; font-size:110px; right: 5px;">CheckOut</h1>
+            <h1>Demo checkout</h1><p>Use the sample details below. Never enter real card information. No payment will be taken.</p>
         </header>
             <div class="checkout-form">
                 <div class="group">
-                    <div class = "modify" style="position: relative; top: -230px; font-size:50px;">
+                    <button type="button" class="demo-fill" id="demo-fill">Fill with sample details</button>
+                    <div class = "modify">
                         <label  for="name">Billing Address</label>
                     </div>
-
-                    <label style="position: relative; top: -230px; font-size:40px;" for="name">Name:</label>
-                    <input style="position: relative; top: -230px;" type="text" id="name" placeholder="Enter your name"
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" placeholder="Enter your name"
                     required>
-
-                    <label style="position: relative; top: -230px; font-size: 40px;" for="email">E-mail:</label>
-                    <input style="position: relative; top: -230px;" type="email" id="email" placeholder="ex: myname@example.com" required>
-
-                    <label style="position: relative; top: -230px; font-size: 40px;" for="address">Address:</label>
-                    <input style="position: relative; top: -230px;" type="text" id="address" required>
-
-                    <label style="position: relative; top: -230px; font-size: 40px;" for="country">Country:</label>
-                    <select style="position: relative; top: -230px; font-size: 40px;" name="country" id="country" required>
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" placeholder="ex: myname@example.com" required>
+                    <label for="address">Address:</label>
+                    <input type="text" id="address" required>
+                    <label for="country">Country:</label>
+                    <select name="country" id="country" required>
                         <option value="" disabled selected>Select your country</option>
                         <option value="Afghanistan">Afghanistan</option>
                         <option value="Albania">Albania</option>
@@ -276,79 +219,35 @@
                         <option value="Zambia">Zambia</option>
                         <option value="Zimbabwe">Zimbabwe</option>
                     </select>
-
-                    <div style="position: relative; top: -230px; font-size: 40px; width: 150%; right:150px;" class="row">
+                    <div class="row">
                         <label for="state">State:</label>
                         <input type="text" id="state" required>
-
                         <label for="city">City:</label>
                         <input type="text" id="city" required>
-
                         <label for="zipcode">Zip:</label>
                         <input type="text" id="zipcode" required>
                     </div>
-
                     <div class = "modify">
-                        <label style="position: relative; top: -230px; font-size: 50px; font-weight: normal;" for="name">Payment</label>
+                        <label for="name">Demo payment (use fictional details)</label>
                     </div>
-
-                    <label style="position:relative ; top: -230px; font-size: 40px;" for="cname">Cardholder's Name:</label>
-                    <input style="position: relative; top: -230px;" type="text" id="cname" placeholder="Enter your name" required>
-
-                    <label style="position: relative; top: -230px; font-size: 40px;" for="cnumber">Card Number:</label>
-                    <input style="position: relative; top: -230px; " type="text" id="cnumber" placeholder="Enter a valid 16-digit card number" pattern="\d{4}\s?\d{4}\s?\d{4}\s?\d{4}" required>
-
-                    <div style="position: relative; top: -230px; font-size: 40px; width: 150%; right: 150px;" class="row1">
+                    <label for="cname">Cardholder's Name:</label>
+                    <input type="text" id="cname" placeholder="Enter your name" required>
+                    <label for="cnumber">Card Number:</label>
+                    <input type="text" id="cnumber" placeholder="Enter a valid 16-digit card number" pattern="\d{4}\s?\d{4}\s?\d{4}\s?\d{4}" required>
+                    <div class="row1">
                         <label for="date">Valid:</label>
                         <input type="text" id="date" placeholder="MM / YY" pattern="\d{2}\s?/\s?\d{2}" required>
-
                         <label for="verification">CVV:</label>
                         <input type="password" id="verification" placeholder="Enter a valid 3-digit CVV" pattern="\d{3}" required>
                     </div>
-
-                    <div style="position: relative; top: -230px; width: 150%; right: 40px ; " class="icon-container">
-                        <img src="../Images/visa.png" alt="Visa" width="80" style= "background-color: navy; padding-left: 40px; padding-right: 40px; ">
-                        <img src="../Images/mastercard.png" alt="MasterCard" width="80" style= "background-color: black; padding-left: 40px; padding-right: 40px; ">
-                        <img src="../Images/paypal.png" alt="Paypal" width="80" style= "background-color: white; padding-left: 40px; padding-right: 40px; ">
-                        <img src="../Images/applepay.png" alt="Applepay" width="80" style= "background-color: white; padding-left: 40px; padding-right: 40px; ">
-                    </div>
-
+                    
                     <button class="button" type="submit">Proceed To Checkout</button>
-
-                    <!-- <a href="Summary.html">Proceed to Checkout</a> -->
-
-                    <!-- <a href="../HTML/Summary.html" class="button">Proceed To Checkout</a>  -->
-
                 </div>
             </div>
     </form>
  </section>
-
-<!--=== Footer Section ===-->
-<footer class="footer">
-    <div class="footer-container flex">
-        <div class="footer-credits">
-            <div class="footer-credits-photo flex">
-                <a class="flex" title="Abdullah" href="https://github.com/C0gn1t1v3">
-                    <img class="f-h" src="../Images/depressed.png" alt="Abdullah profile" width="50px" height="50px">
-                    <h2>Abdullah</h2>
-                </a>
-            </div>
-        </div>
-
-        <div class="footer-items">
-            <span class="sp-1">©2024 HyperCraft | All Rights Reserved.</span>
-            <span class="sp-2">Minecraft is a trademark of Mojang and HyperCraft is not affiliated with or endorsed by Mojang.</span>
-            <span class="sp-3">Made by Abdullah. Wanting. Yinkay. Henry.</span>
-        </div>
-
-        <div class="footer-socials flex">
-            <a href="https://discord.com" title="discord"><img class="discord-social" src="../Images/discord.webp" alt="discord logo" width="40px" height="40px"></a>
-            <a href="https://mobile.twitter.com/ItsOnlyDawah" title="twitter"><img class="twitter-social" src="../Images/twitter.png" alt="twitter logo" width="40px" height="40px"></a>
-            <a href="https://youtube.com" title="youtube"><img class="yt-social" src="../Images/youtube.webp" alt="youtube logo" width="40px" height="40px"></a>
-        </div>
-    </div>
-</footer>
+    <script src="../JS/Catalog.js"></script>
+    <script src="../JS/CartStorage.js"></script>
     <script src="../JS/Checkout.js"></script>
-</body>
+<script src="../JS/Hub.js"></script></body>
 </html>

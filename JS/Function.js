@@ -1,43 +1,33 @@
-// ==================
-//      COPY IP
-// ==================
-
-const copyBtn = document.getElementById("copy-btn");
-
-copyBtn.addEventListener("click", function(event) {
-	event.preventDefault();
-	var ip = "play.HyperCraft.net"; // Add your server's IP here
-	navigator.clipboard.writeText(ip).then(() => {
-		var popup = document.getElementById("play-copy-alert");
-
-		setTimeout(function() {
-			popup.classList.add("show");
-
-		}, 50);
-
-		setTimeout(function() {
-			popup.classList.remove("show");
-		}, 5000);
-	});
-});
-
 // ================
 //    ACCORDION
 // ================
 
 const newsItems = document.querySelectorAll('.news-item');
-newsItems.forEach(item => {
+newsItems.forEach((item, index) => {
 	const title = item.querySelector('.news-item-title');
 	const content = item.querySelector('.news-item-content');
-	title.addEventListener('click', () => {
+    content.id = 'news-details-' + index;
+    title.tabIndex = 0;
+    title.setAttribute('role', 'button');
+    title.setAttribute('aria-expanded', 'false');
+    title.setAttribute('aria-controls', content.id);
+    title.addEventListener('keydown', event => {
+        if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault();
+            title.click();
+        }
+    });
+    title.addEventListener('click', () => {
 		const isExpanded = item.classList.contains('expanded');
 		newsItems.forEach(item => {
 			item.classList.remove('expanded');
 			item.querySelector('.news-item-content').style.height = '0';
+            item.querySelector('.news-item-title').setAttribute('aria-expanded', 'false');
 		});
 
 		if(!isExpanded) {
-			content.style.height = `${content.scrollHeight}px`;
+			content.style.height = 'auto';
+            title.setAttribute('aria-expanded', 'true');
 			item.classList.add('expanded');
 		}
 	});
@@ -69,16 +59,18 @@ function nextItem() {
 	showItem(newIndex);
 }
 
-let intervalId = setInterval(nextItem, 10000);
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let intervalId = reduceMotion.matches ? null : setInterval(nextItem, 10000);
 radioLabels.forEach((label, index) => {
 	label.addEventListener("click", () => {
 		showItem(index);
 		clearInterval(intervalId);
-		intervalId = setInterval(nextItem, 10000);
+		intervalId = reduceMotion.matches ? null : setInterval(nextItem, 10000);
 	});
 	label.setAttribute('for', `radio-${index + 1}`);
 });
 
 radioInputs.forEach((input, index) => {
-	input.setAttribute('id', `radio-${index + 1}`);
+	input.setAttribute('aria-label', carouselItems[index].querySelector('h2').textContent);
+    input.addEventListener('change', () => showItem(index));
 });

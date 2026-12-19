@@ -1,0 +1,20 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+test('all eight products reach the receipt and the cart clears after sample checkout',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'../HTML/Checkout.html'),'utf8');
+ const fields={};
+ for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))fields[id]={addEventListener(type,fn){this[type]=fn}};
+ const ids=Array.from({length:8},(_,i)=>'cart-item-'+(i+1));
+ const localStorage={cart:JSON.stringify(ids),getItem(k){return this[k]},removeItem(k){delete this[k]}};
+ const sessionStorage={setItem(k,v){this[k]=v}};
+ const window={location:{}};
+ const document={getElementById:id=>fields[id],addEventListener:(type,fn)=>fn()};
+ const context=vm.createContext({Hub:{get:()=>[],set:()=>{}},localStorage,sessionStorage,window,document,alert:assert.fail});
+ for(const name of ['Catalog','CartStorage','Checkout'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../JS/'+name+'.js'),'utf8'),context);
+ fields['demo-fill'].click();
+ fields['checkout-form'].submit({preventDefault(){}});
+ assert.deepEqual(JSON.parse(sessionStorage['hypercraft.receipt']),ids);
+ assert.equal(localStorage.cart,undefined);
+ assert.equal(window.location.href,'../HTML/Summary.html');
+});

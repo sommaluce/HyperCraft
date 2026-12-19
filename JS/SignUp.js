@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', function() {
     const signupForm = document.getElementById('signup-form');
 
-    signupForm.addEventListener('submit', function(event) {
+    signupForm.addEventListener('submit', async function(event) {
         event.preventDefault(); // Prevent default form submission
 
         // Get all input fields and select elements
@@ -91,7 +91,21 @@ document.addEventListener('DOMContentLoaded', function() {
         // Check form validity
         if (isFormValid) {
             // If all validations pass, redirect to login page
-            window.location.href = 'Login.html';
+            const key = accountKey(document.getElementById('nick').value);
+            try {
+                if (localStorage.getItem(key)) {
+                    alert('That username is already registered in this browser.');
+                    return;
+                }
+                const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)));
+                const verifier = await passwordVerifier(passwordInput.value, salt);
+                localStorage.setItem(key, JSON.stringify({
+                    email: emailInput.value.trim().toLowerCase(), salt, verifier
+                }));
+                window.location.href = 'Login.html';
+            } catch {
+                alert('Open HyperCraft on localhost or HTTPS and allow browser storage.');
+            }
         } else {
             // Show error message
             alert(errorMessage);

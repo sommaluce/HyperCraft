@@ -1,130 +1,48 @@
-// =====================
-//   BENEFITS POPUPS
-// =====================
+const dialog = document.getElementById('benefits-dialog');
+const notice = document.getElementById('success-add');
+const cartLabel = document.querySelector('.btn-cart span');
+let noticeTimer;
 
-function setupPopup(openBtn, closeBtn, popup, overlay) {
-  openBtn.addEventListener("click", function(event) {
-    event.preventDefault();
-    popup.classList.add("popup-active");
-    overlay.style.display = "block";
-  });
-
-  closeBtn.addEventListener("click", function(event) {
-    event.preventDefault();
-    popup.classList.remove("popup-active");
-    overlay.style.display = "none";
-  });
+function refreshCartCount() {
+    cartLabel.textContent = 'Cart (' + readCart().length + ')';
 }
 
-const popup1 = document.getElementById("benefits-1");
-const overlay1 = document.querySelector(".overlay");
-setupPopup(
-  document.getElementById("open-popup-1"),
-  document.getElementById("close-popup-1"),
-  popup1,
-  overlay1
-);
+function notifyShop(message) {
+    notice.querySelector('h3').textContent = message;
+    notice.classList.add('active');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.classList.remove('active'), 4000);
+}
 
-const popup2 = document.getElementById("benefits-2");
-const overlay2 = document.querySelector(".overlay");
-setupPopup(
-  document.getElementById("open-popup-2"),
-  document.getElementById("close-popup-2"),
-  popup2,
-  overlay2
-);
-
-const popup3 = document.getElementById("benefits-3");
-const overlay3 = document.querySelector(".overlay");
-setupPopup(
-  document.getElementById("open-popup-3"),
-  document.getElementById("close-popup-3"),
-  popup3,
-  overlay3
-);
-
-const popup4 = document.getElementById("benefits-4");
-const overlay4 = document.querySelector(".overlay");
-setupPopup(
-  document.getElementById("open-popup-4"),
-  document.getElementById("close-popup-4"),
-  popup4,
-  overlay4
-);
-
-// =====================
-//   PURCHASE SYSTEM
-// =====================
-
-function addToCart(item) {
-    const cart = localStorage.getItem('cart');
-    if(cart) {
-        const cartObj = JSON.parse(cart);
-        if(!cartObj.includes(item)) {
-            cartObj.push(item);
-            localStorage.setItem('cart', JSON.stringify(cartObj));
+for (const grid of document.querySelectorAll('[data-category]')) {
+    grid.addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        const product = catalog.get(button.closest('[data-product]').dataset.product);
+        if (button.dataset.action === 'benefits') {
+            dialog.querySelector('h2').textContent = product.name + ' benefits';
+            dialog.querySelector('ul').replaceChildren(...product.benefits.map(benefit => {
+                const item = document.createElement('li');
+                item.textContent = benefit;
+                return item;
+            }));
+            dialog.showModal();
+            return;
         }
-    } else {
-        localStorage.setItem('cart', JSON.stringify([item]));
-    }
-}
-
-function buyItem(button, item) {
-    button.addEventListener('click', (event) => {
-        event.preventDefault();
-        addToCart(item);
-        const successPopup = document.getElementById('success-add');
-        successPopup.classList.add('active');
-        setTimeout(() => {
-            successPopup.classList.remove('active');
-        }, 4000);
+        const cart = readCart();
+        if (cart.includes(product.id)) {
+            notifyShop('Already in your cart.');
+            return;
+        }
+        try {
+            localStorage.setItem('cart', JSON.stringify([...cart, product.id]));
+            refreshCartCount();
+            notifyShop('Added to cart!');
+        } catch {
+            notifyShop('Allow browser storage to save your cart.');
+        }
     });
 }
-
-// BUY FOR ITEM SHOP 1
-buyItem(
-    document.getElementById('buy-item-1'),
-    'cart-item-1'
-);
-
-// BUY FOR ITEM SHOP 2
-buyItem(
-    document.getElementById('buy-item-2'),
-    'cart-item-2'
-);
-
-// BUY FOR ITEM SHOP 3
-buyItem(
-    document.getElementById('buy-item-3'),
-    'cart-item-3'
-);
-
-// BUY FOR ITEM SHOP 4
-buyItem(
-    document.getElementById('buy-item-4'),
-    'cart-item-4'
-);
-
-// BUY FOR ITEM SHOP 5
-buyItem(
-    document.getElementById('buy-item-5'),
-    'cart-item-5'
-);
-
-// BUY FOR ITEM SHOP 6
-buyItem(
-    document.getElementById('buy-item-6'),
-    'cart-item-6'
-);
-
-// BUY FOR ITEM SHOP 7
-buyItem(
-    document.getElementById('buy-item-7'),
-    'cart-item-7'
-);
-
-// BUY FOR ITEM SHOP 8
-buyItem(
-    document.getElementById('buy-item-8'),
-    'cart-item-8'
-);
+refreshCartCount();
+window.addEventListener('pageshow', refreshCartCount);
+window.addEventListener('storage', refreshCartCount);
